@@ -1,0 +1,1240 @@
+/* ===========================
+   TOKENS
+=========================== */
+
+:root{
+
+    --navy-deep:#0b1b3a;
+    --navy:#132c56;
+    --navy-mid:#1f4586;
+    --navy-light:#2a4a7c;
+
+    --gold:#b8b8b8;
+    --gold-light:#e8e8e8;
+    --gold-dark:#8a8a8a;
+
+    --cream:#faf3e6;
+    --cream-dark:#efe4cf;
+
+    --ink:#2e2a22;
+    --ink-soft:#5c554a;
+
+    --book-w:360px;
+    --book-h:528px;
+
+}
+
+/* ===========================
+   RESET
+=========================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+
+    overflow:hidden;
+
+    width:100vw;
+    height:100vh;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    background:
+    radial-gradient(circle at top,var(--navy-light) 0%,var(--navy) 35%,var(--navy-deep) 100%);
+
+    font-family:'Poppins',sans-serif;
+
+    perspective:3000px;
+}
+
+a{
+    font-family:inherit;
+}
+
+button:focus-visible,
+a:focus-visible{
+    outline:2px solid var(--gold-light);
+    outline-offset:3px;
+}
+
+/* ===========================
+    PARTÍCULAS
+=========================== */
+
+#particles{
+
+    position:fixed;
+
+    inset:0;
+
+    overflow:hidden;
+
+    z-index:-5;
+
+}
+
+.star{
+
+    position:absolute;
+
+    width:3px;
+    height:3px;
+
+    border-radius:50%;
+
+    background:white;
+
+    opacity:.35;
+
+    animation:floatStar linear infinite;
+
+}
+
+.star.gold{
+
+    background:var(--gold-light);
+
+    box-shadow:0 0 4px rgba(200,200,200,.8);
+
+}
+
+@keyframes floatStar{
+
+    from{
+
+        transform:translateY(120vh);
+
+    }
+
+    to{
+
+        transform:translateY(-20vh);
+
+    }
+
+}
+
+/* ===========================
+    LIVRO
+=========================== */
+
+.container{
+
+    width:100%;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+}
+
+.book{
+
+    position:relative;
+
+    width:var(--book-w);
+    height:var(--book-h);
+
+    transform-style:preserve-3d;
+
+    filter:
+    drop-shadow(0 30px 60px rgba(0,0,0,.45));
+
+    transition:transform .6s ease;
+
+}
+
+/* ===========================
+    LOMBADA
+=========================== */
+
+.spine{
+
+    position:absolute;
+
+    left:-18px;
+
+    width:36px;
+    height:100%;
+
+    background:
+
+    linear-gradient(
+        90deg,
+        #111,
+        var(--gold-dark),
+        var(--gold),
+        var(--gold-dark),
+        #111
+    );
+
+    border-radius:8px 0 0 8px;
+
+    box-shadow:
+
+    inset 0 0 12px rgba(255,255,255,.15),
+
+    inset 0 0 25px rgba(0,0,0,.7);
+
+}
+
+/* ===========================
+    CAPA
+=========================== */
+
+.cover{
+
+    position:absolute;
+
+    left:0;
+    top:0;
+
+    width:var(--book-w);
+    height:var(--book-h);
+
+    border-radius:8px;
+
+    overflow:hidden;
+
+    transform-origin:left;
+
+    transition:transform 1.9s cubic-bezier(.7,-0.1,.25,1),
+               box-shadow 1.9s ease;
+
+    transform-style:preserve-3d;
+
+    background:
+
+    linear-gradient(
+        135deg,
+        var(--navy-mid),
+        #234f97,
+        var(--navy)
+    );
+
+    border:3px solid var(--gold);
+
+    box-shadow:
+
+    0 25px 60px rgba(0,0,0,.5),
+
+    inset 0 0 40px rgba(255,255,255,.06);
+
+    cursor:pointer;
+
+}
+
+.book:not(.open):hover .cover{
+
+    box-shadow:
+
+    0 30px 70px rgba(0,0,0,.6),
+
+    inset 0 0 40px rgba(255,255,255,.1);
+
+}
+
+.book.open .cover{
+
+    transform:rotateY(-172deg);
+
+    /* verso da capa: azul sólido para quando aberto */
+    background: var(--navy);
+
+    box-shadow:
+
+    -50px 25px 90px rgba(0,0,0,.6),
+
+    inset 0 0 40px rgba(255,255,255,.06);
+
+    cursor:default;
+
+}
+
+/* Verso da capa sem escritas quando aberto */
+.book.open .cover .cover-content{
+    opacity:0;
+    visibility:hidden;
+    pointer-events:none;
+}
+
+/* ===========================
+    BRILHO
+=========================== */
+
+.shine{
+
+    position:absolute;
+
+    top:-100%;
+
+    left:-60%;
+
+    width:70px;
+    height:300%;
+
+    background:
+
+    linear-gradient(
+
+        transparent,
+
+        rgba(240,217,168,.55),
+
+        transparent
+
+    );
+
+    transform:rotate(25deg);
+
+    animation:shine 6s infinite;
+
+}
+
+.book.open .shine{
+
+    animation:none;
+
+    opacity:0;
+
+}
+
+@keyframes shine{
+
+    0%{
+
+        left:-70%;
+
+    }
+
+    100%{
+
+        left:160%;
+
+    }
+
+}
+
+/* ===========================
+    BORDA DECORATIVA
+=========================== */
+
+.book-border{
+
+    position:absolute;
+
+    inset:18px;
+
+    border:2px solid rgba(240,217,168,.28);
+
+    border-radius:6px;
+
+}
+
+/* ===========================
+    CONTEÚDO DA CAPA
+=========================== */
+
+.cover-content{
+
+    position:relative;
+
+    z-index:5;
+
+    height:100%;
+
+    display:flex;
+
+    flex-direction:column;
+
+    justify-content:center;
+
+    align-items:center;
+
+    color:white;
+
+    text-align:center;
+
+    padding:40px;
+
+}
+
+.cover-wreath-wrap{
+
+    position:relative;
+
+    width:190px;
+    height:150px;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+}
+
+.cover-wreath{
+
+    position:absolute;
+
+    inset:0;
+
+    width:100%;
+    height:100%;
+
+}
+
+.cover-content h1{
+
+    position:relative;
+
+    font-size:100px;
+
+    color:var(--gold-light);
+
+    font-family:'Cinzel',serif;
+
+    text-shadow:
+
+    0 2px 0 rgba(255,255,255,.25),
+
+    0 4px 8px rgba(0,0,0,.35),
+
+    0 0 20px rgba(240,217,168,.2);
+
+}
+
+.cover-content h2{
+
+    letter-spacing:8px;
+
+    margin-top:2px;
+
+    font-size:32px;
+
+    color:#ececec;
+
+    font-family:'Cinzel';
+
+    text-shadow:
+
+    0 2px 5px rgba(0,0,0,.4);
+
+}
+
+.cover-content h3{
+
+    font-size:26px;
+
+    margin-bottom:20px;
+
+    font-family:'Great Vibes',cursive;
+
+    color:var(--gold-light);
+
+}
+
+.cover-content p{
+
+    margin-top:26px;
+
+    font-size:24px;
+
+    font-family:'Great Vibes';
+
+    color:white;
+
+    text-shadow:
+
+    0 2px 5px rgba(0,0,0,.35);
+
+}
+
+.ornament{
+
+    font-size:38px;
+
+    margin-bottom:10px;
+
+    color:var(--gold);
+
+}
+
+.line{
+
+    margin-top:18px;
+
+    width:140px;
+    height:2px;
+
+    background:linear-gradient(90deg,transparent,var(--gold),transparent);
+
+}
+
+/* ===========================
+    BOTÃO ABRIR
+=========================== */
+
+#openBook{
+
+    margin-top:40px;
+
+    padding:15px 42px;
+
+    border:none;
+
+    border-radius:40px;
+
+    cursor:pointer;
+
+    background:linear-gradient(135deg,var(--gold-light),var(--gold));
+
+    color:var(--navy-deep);
+
+    font-size:16px;
+
+    font-family:'Poppins',sans-serif;
+
+    letter-spacing:.5px;
+
+    font-weight:600;
+
+    transition:transform .35s, box-shadow .35s, background .35s;
+
+    animation:pulseButton 2.6s ease-in-out infinite;
+
+}
+
+#openBook:hover{
+
+    transform:translateY(-4px) scale(1.05);
+
+    box-shadow:
+
+    0 15px 25px rgba(240,217,168,.35);
+
+}
+
+#openBook:disabled{
+
+    cursor:default;
+
+    animation:none;
+
+    opacity:0;
+
+    transform:scale(.9);
+
+    pointer-events:none;
+
+}
+
+@keyframes pulseButton{
+
+    0%,100%{
+
+        box-shadow:0 0 0 rgba(240,217,168,0);
+
+    }
+
+    50%{
+
+        box-shadow:0 10px 25px rgba(240,217,168,.4);
+
+    }
+
+}
+
+/* ===========================
+   PÁGINA INTERNA (ÚNICA)
+=========================== */
+
+.pages{
+
+    position:absolute;
+
+    left:0;
+    top:0;
+
+    width:var(--book-w);
+    height:var(--book-h);
+
+    border-radius:8px;
+
+    overflow:hidden;
+
+    box-shadow:
+    0 20px 40px rgba(0,0,0,.25);
+
+    opacity:0;
+
+    transform:scale(.985);
+
+    transition:opacity 1.1s ease .5s, transform 1.1s ease .5s;
+
+}
+
+.book.open .pages{
+
+    opacity:1;
+
+    transform:scale(1);
+
+}
+
+.page{
+
+    position:relative;
+
+    width:100%;
+    height:100%;
+
+    overflow-y:auto;
+    overflow-x:hidden;
+
+    background:
+    linear-gradient(
+        160deg,
+        #fffaf2,
+        var(--cream)
+    );
+
+    scrollbar-width:thin;
+
+    scrollbar-color:var(--gold) transparent;
+
+}
+
+.page::-webkit-scrollbar{
+
+    width:6px;
+
+}
+
+.page::-webkit-scrollbar-thumb{
+
+    background:var(--gold);
+
+    border-radius:3px;
+
+}
+
+/* ===========================
+   TEXTURA DO PAPEL
+=========================== */
+
+.page::before{
+
+    content:"";
+
+    position:absolute;
+
+    inset:0;
+
+    opacity:.05;
+
+    background-image:
+    repeating-linear-gradient(
+        45deg,
+        #000 0px,
+        #000 1px,
+        transparent 1px,
+        transparent 6px
+    );
+
+    pointer-events:none;
+
+    animation:paperLight 8s infinite linear;
+
+}
+
+@keyframes paperLight{
+
+    0%{
+
+        opacity:.03;
+
+    }
+
+    50%{
+
+        opacity:.08;
+
+    }
+
+    100%{
+
+        opacity:.03;
+
+    }
+
+}
+
+/* ===========================
+   SOMBRA DE VIRADA DA CAPA
+=========================== */
+
+.turn-shadow{
+
+    position:absolute;
+
+    inset:0;
+
+    z-index:6;
+
+    pointer-events:none;
+
+    opacity:0;
+
+    background:
+    linear-gradient(
+        100deg,
+        rgba(0,0,0,.4),
+        rgba(0,0,0,0) 55%
+    );
+
+}
+
+.book.open .turn-shadow{
+
+    animation:turnShadowFade 1.8s ease .5s forwards;
+
+}
+
+@keyframes turnShadowFade{
+
+    0%{
+
+        opacity:.6;
+
+    }
+
+    60%{
+
+        opacity:.25;
+
+    }
+
+    100%{
+
+        opacity:0;
+
+    }
+
+}
+
+/* ===========================
+   EMBLEMA (BRASÃO)
+=========================== */
+
+.emblem{
+
+    position:relative;
+
+    width:84px;
+    height:84px;
+
+    margin-bottom:6px;
+
+}
+
+.emblem-wreath{
+
+    width:100%;
+    height:100%;
+
+}
+
+.emblem-letter{
+
+    position:absolute;
+
+    top:50%;
+    left:50%;
+
+    transform:translate(-50%,-56%);
+
+    font-family:'Great Vibes',cursive;
+
+    font-size:28px;
+
+    color:var(--navy);
+
+}
+
+/* ===========================
+   CONVITE
+=========================== */
+
+.invitation{
+
+    position:relative;
+
+    z-index:2;
+
+    min-height:100%;
+
+    display:flex;
+
+    flex-direction:column;
+
+    justify-content:flex-start;
+
+    align-items:center;
+
+    text-align:center;
+
+    padding:20px 24px 18px;
+
+    opacity:0;
+
+    transform:translateY(18px);
+
+    transition:opacity 1s ease .9s, transform 1s ease .9s;
+
+}
+
+.book.open .invitation{
+
+    opacity:1;
+
+    transform:translateY(0);
+
+}
+
+.mini{
+
+    font-size:13px;
+
+    letter-spacing:4px;
+
+    color:var(--gold-dark);
+
+    text-transform:uppercase;
+
+}
+
+.invitation h1{
+
+    font-family:'Great Vibes',cursive;
+
+    font-size:44px;
+
+    color:var(--navy);
+
+    margin-top:4px;
+    line-height:1;
+
+}
+
+.invitation h2{
+
+    font-family:'Cinzel',serif;
+
+    color:#8b8b8b;
+
+    letter-spacing:6px;
+
+    font-size:13px;
+
+    margin-top:2px;
+
+}
+
+.divider{
+
+    width:110px;
+    height:2px;
+
+    background:linear-gradient(90deg,transparent,var(--gold),transparent);
+
+    margin:16px 0;
+
+}
+
+.invitation p{
+
+    line-height:1.7;
+
+    font-size:12px;
+
+    color:#444;
+
+    max-width:300px;
+
+}
+
+/* ===========================
+   INFORMAÇÕES
+=========================== */
+
+.info{
+
+    width:100%;
+
+    margin-top:18px;
+
+}
+
+.item{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:10px;
+
+    margin-bottom:12px;
+
+    text-align:left;
+
+}
+
+.icon{
+
+    width:30px;
+    height:30px;
+
+    flex-shrink:0;
+
+    border-radius:50%;
+
+    background:linear-gradient(135deg,var(--navy-mid),var(--navy));
+
+    border:1px solid var(--gold);
+
+    color:white;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    font-size:13px;
+
+}
+
+.item h3{
+
+    font-size:12px;
+
+    color:var(--navy);
+
+    margin-bottom:1px;
+
+    font-family:'Cinzel',serif;
+
+    letter-spacing:.5px;
+
+}
+
+.item p{
+
+    margin:0;
+
+    line-height:1.3;
+
+    font-size:12px;
+
+    max-width:none;
+
+}
+
+.map-link{
+
+    display:inline-block;
+
+    margin-top:2px;
+
+    font-size:12px;
+
+    color:var(--gold-dark);
+
+    text-decoration:underline;
+
+}
+
+/* ===========================
+   CONTAGEM REGRESSIVA
+=========================== */
+
+.countdown{
+
+    width:100%;
+
+    margin-top:10px;
+
+    margin-bottom:20px;
+
+    display:flex;
+
+    flex-direction:column;
+
+    align-items:center;
+
+    gap:8px;
+
+}
+
+.countdown-label{
+
+    font-size:10px;
+
+    letter-spacing:3px;
+
+    text-transform:uppercase;
+
+    color:var(--gold-dark);
+
+    font-family:'Poppins',sans-serif;
+
+}
+
+.countdown-grid{
+
+    display:flex;
+
+    gap:9px;
+
+}
+
+.countdown-unit{
+
+    display:flex;
+
+    flex-direction:column;
+
+    align-items:center;
+
+    justify-content:center;
+
+    width:42px;
+
+    padding:6px 0;
+
+    border-radius:8px;
+
+    background:linear-gradient(135deg,var(--navy-mid),var(--navy));
+
+    border:1px solid var(--gold);
+
+}
+
+.countdown-unit span{
+
+    font-family:'Cinzel',serif;
+
+    font-size:14px;
+
+    color:var(--gold-light);
+
+    line-height:1;
+
+}
+
+.countdown-unit small{
+
+    margin-top:3px;
+
+    font-size:7px;
+
+    letter-spacing:.5px;
+
+    text-transform:uppercase;
+
+    color:#cfd8e8;
+
+}
+
+/* ===========================
+   BOTÃO WHATSAPP
+=========================== */
+
+.confirm{
+
+    text-decoration:none;
+
+    color:white;
+
+    background:
+    linear-gradient(
+        135deg,
+        var(--navy),
+        var(--navy-light)
+    );
+
+    border:1px solid var(--gold);
+
+    padding:14px 34px;
+
+    border-radius:40px;
+
+    transition:transform .35s, box-shadow .35s, background .35s;
+
+    font-weight:600;
+
+    font-size:14px;
+
+    box-shadow:
+    0 12px 25px rgba(0,0,0,.2);
+
+    margin-bottom:4px;
+
+}
+
+.confirm:hover{
+
+    transform:translateY(-4px) scale(1.04);
+
+    box-shadow:
+
+    0 15px 35px rgba(42,74,124,.4);
+
+}
+
+/* ===========================
+   DECORAÇÃO DE CANTOS
+=========================== */
+
+.invitation::before{
+
+    content:"";
+
+    position:absolute;
+
+    top:14px;
+    left:14px;
+
+    width:60px;
+    height:60px;
+
+    border-top:2px solid var(--gold);
+
+    border-left:2px solid var(--gold);
+
+    pointer-events:none;
+
+}
+
+.invitation::after{
+
+    content:"";
+
+    position:absolute;
+
+    right:14px;
+    bottom:14px;
+
+    width:60px;
+    height:60px;
+
+    border-right:2px solid var(--gold);
+
+    border-bottom:2px solid var(--gold);
+
+    pointer-events:none;
+
+}
+
+/*======================================
+      RESPONSIVO
+======================================*/
+
+@media(max-width:560px){
+
+.book{
+
+    transform:scale(.85);
+
+}
+
+}
+
+@media(max-width:400px){
+
+.book{
+
+    transform:scale(.72);
+
+}
+
+}
+
+@media(max-height:700px){
+
+.book{
+
+    transform:scale(.8);
+
+}
+
+}
+
+@media(max-height:700px) and (max-width:400px){
+
+.book{
+
+    transform:scale(.65);
+
+}
+
+}
+
+/*======================================
+    ACESSIBILIDADE - MOVIMENTO REDUZIDO
+======================================*/
+
+@media (prefers-reduced-motion: reduce){
+
+    .star,
+    .shine,
+    .page::before,
+    #openBook{
+
+        animation:none;
+
+    }
+
+    .cover,
+    .pages,
+    .invitation,
+    .turn-shadow,
+    #openBook{
+
+        transition:none;
+
+    }
+
+    .turn-shadow{
+
+        display:none;
+
+    }
+
+}
+
+/* Ocultar barra de rolagem visual mantendo o scroll funcional */
+.page{
+
+    -ms-overflow-style: none; /* IE/Edge */
+
+    scrollbar-width: none; /* Firefox */
+
+}
+
+.page::-webkit-scrollbar{
+    width: 0;
+    height: 0;
+}

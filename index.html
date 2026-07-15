@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title> Festa • 15 Anos</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Great+Vibes&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+</head>
+
+<body>
+
+<div id="particles"></div>
+
+<!-- SPRITE SVG (definições reaproveitadas na capa e no emblema) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+        <path id="leaf" d="M0,0 C7,-5 16,-5 21,0 C16,5 7,5 0,0 Z"/>
+        <linearGradient id="goldStroke" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#e0e0e0"/>
+            <stop offset="1" stop-color="#8a8a8a"/>
+        </linearGradient>
+        <linearGradient id="goldFill" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#f2f2f2"/>
+            <stop offset="1" stop-color="#9a9a9a"/>
+        </linearGradient>
+        <g id="wreath-left" fill="none">
+            <path d="M34,182 C10,146 8,78 52,38" stroke="url(#goldStroke)" stroke-width="1.4"/>
+            <g fill="url(#goldFill)">
+                <use href="#leaf" x="30" y="176" transform="rotate(205 30 176)"/>
+                <use href="#leaf" x="21" y="156" transform="rotate(195 21 156)"/>
+                <use href="#leaf" x="15" y="134" transform="rotate(184 15 134)"/>
+                <use href="#leaf" x="14" y="110" transform="rotate(173 14 110)"/>
+                <use href="#leaf" x="18" y="87"  transform="rotate(162 18 87)"/>
+                <use href="#leaf" x="28" y="66"  transform="rotate(151 28 66)"/>
+                <use href="#leaf" x="43" y="49"  transform="rotate(140 43 49)"/>
+            </g>
+        </g>
+    </defs>
+</svg>
+
+<div class="container">
+
+    <div class="book" id="book">
+
+        <!-- LIVRO -->
+
+        <div class="pages">
+
+            <div class="page">
+
+                <div class="turn-shadow"></div>
+
+                <div class="invitation">
+
+                    <div class="emblem">
+
+                        <svg class="wreath emblem-wreath" viewBox="0 0 220 220" aria-hidden="true">
+                            <use href="#wreath-left"/>
+                            <use href="#wreath-left" transform="scale(-1,1) translate(-220,0)"/>
+                        </svg>
+
+                        <span class="emblem-letter">L</span>
+
+                    </div>
+
+                    <span class="mini">
+                        Capítulo XV
+                    </span>
+
+                    <h1>Monique e Mariane</h1>
+
+                    <h2>15 ANOS</h2>
+
+                    <div class="divider"></div>
+
+                    <p>
+
+                        Há histórias que merecem ser celebradas.
+                        E nenhuma delas estaria completa sem a sua presença.
+
+                    </p>
+
+                    <div class="info">
+
+                        <div class="item">
+
+                            <div class="icon">📅</div>
+
+                            <div>
+
+                                <h3>Data</h3>
+
+                                <p>19 de setembro de 2026</p>
+
+                            </div>
+
+                        </div>
+
+                        <div class="item">
+
+                            <div class="icon">🕖</div>
+
+                            <div>
+
+                                <h3>Horário</h3>
+
+                                <p>19:00</p>
+
+                            </div>
+
+                        </div>
+
+                        <div class="item">
+
+                            <div class="icon">📍</div>
+
+                            <div>
+
+                                <h3>Local</h3>
+
+                                <p>
+                                    Espaço Imperial<br>
+                                    <a class="map-link" href="https://maps.app.goo.gl/ztEb7EoE9AtNeMT38" target="_blank" rel="noopener">Ver no mapa</a>
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <div class="countdown" id="countdown" aria-live="polite">
+
+                        <span class="countdown-label">Contagem regressiva</span>
+
+                        <div class="countdown-grid">
+
+                            <div class="countdown-unit">
+                                <span id="cd-days">00</span>
+                                <small>dias</small>
+                            </div>
+
+                            <div class="countdown-unit">
+                                <span id="cd-hours">00</span>
+                                <small>horas</small>
+                            </div>
+
+                            <div class="countdown-unit">
+                                <span id="cd-min">00</span>
+                                <small>min</small>
+                            </div>
+
+                            <div class="countdown-unit">
+                                <span id="cd-sec">00</span>
+                                <small>seg</small>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <a
+                        class="confirm"
+                        href="https://wa.me/5531991070537?text=Ol%C3%A1!%20Confirmo%20minha%20presen%C3%A7a%20na%20festa%20de%2015%20anos%20da%20Monique%20e%20Mariane."
+                        target="_blank"
+                        rel="noopener">
+
+                        Confirmar Presença
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- CAPA -->
+
+        <div class="cover" id="cover">
+
+            <div class="shine"></div>
+
+            <div class="book-border"></div>
+
+            <div class="cover-content">
+
+                <div class="ornament">✦</div>
+
+                <h3>Uma Nova História</h3>
+
+                <div class="cover-wreath-wrap">
+
+                    <svg class="wreath cover-wreath" viewBox="0 0 220 220" aria-hidden="true">
+                        <use href="#wreath-left"/>
+                        <use href="#wreath-left" transform="scale(-1,1) translate(-220,0)"/>
+                    </svg>
+
+                    <h1>15</h1>
+
+                </div>
+
+                <h2>ANOS</h2>
+
+                <div class="line"></div>
+
+                <p>Monique e Mariane</p>
+
+                <button id="openBook" aria-label="Abrir convite">
+
+                    Abrir Convite
+
+                </button>
+
+            </div>
+
+        </div>
+
+        <!-- LOMBADA -->
+
+        <div class="spine"></div>
+
+    </div>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+
+</html>
